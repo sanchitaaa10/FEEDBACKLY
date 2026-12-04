@@ -8,9 +8,8 @@ import 'media_state.dart';
 
 /// Manages screenshot and video attachments with size/type validation and cleanup.
 class MediaBloc extends Bloc<MediaEvent, MediaState> {
-  MediaBloc({required MediaRepository mediaRepository})
-      : _mediaRepository = mediaRepository,
-        super(const MediaState()) {
+  MediaBloc({required this._mediaRepository})
+      : super(const MediaState()) {
     on<MediaPickImageRequested>(_onPickImage);
     on<MediaPickVideoRequested>(_onPickVideo);
     on<MediaPickDocumentRequested>(_onPickDocument);

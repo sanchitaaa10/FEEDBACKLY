@@ -9,9 +9,8 @@ import 'dashboard_state.dart';
 
 /// Manages dashboard statistics, lazy-loaded paginated feedback, search, and filters.
 class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
-  DashboardBloc({required FeedbackRepository feedbackRepository})
-      : _feedbackRepository = feedbackRepository,
-        super(const DashboardState()) {
+  DashboardBloc({required this._feedbackRepository})
+      : super(const DashboardState()) {
     on<DashboardLoaded>(_onLoaded);
     on<DashboardRefreshed>(_onRefreshed);
     on<DashboardLoadMoreRequested>(_onLoadMore);

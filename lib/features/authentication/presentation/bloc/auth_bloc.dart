@@ -7,9 +7,8 @@ import 'auth_state.dart';
 
 /// Manages Firebase Google Sign-In and device-owner account binding.
 class AuthenticationBloc extends Bloc<AuthEvent, AuthState> {
-  AuthenticationBloc({required AuthRepository authRepository})
-      : _authRepository = authRepository,
-        super(const AuthInitial()) {
+  AuthenticationBloc({required this._authRepository})
+      : super(const AuthInitial()) {
     on<AuthCheckRequested>(_onCheckRequested);
     on<AuthSignInRequested>(_onSignInRequested);
     on<AuthSignOutRequested>(_onSignOutRequested);

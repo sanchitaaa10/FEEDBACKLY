@@ -9,9 +9,8 @@ import 'user_details_state.dart';
 
 /// Manages user profile pre-filling, validation, and SQLite persistence.
 class UserDetailsBloc extends Bloc<UserDetailsEvent, UserDetailsState> {
-  UserDetailsBloc({required UserRepository userRepository})
-      : _userRepository = userRepository,
-        super(const UserDetailsState()) {
+  UserDetailsBloc({required this._userRepository})
+      : super(const UserDetailsState()) {
     on<UserDetailsLoaded>(_onLoaded);
     on<UserDetailsSubmitted>(_onSubmitted);
   }

@@ -7,7 +7,7 @@ class OwnerBindingService {
   OwnerBindingService({FlutterSecureStorage? secureStorage})
       : _storage = secureStorage ??
             const FlutterSecureStorage(
-              aOptions: AndroidOptions(encryptedSharedPreferences: true),
+              aOptions: AndroidOptions(),
             );
 
   final FlutterSecureStorage _storage;

@@ -28,17 +28,16 @@ abstract class MediaService {
 class LocalMediaService implements MediaService {
   LocalMediaService({
     ImagePicker? imagePicker,
-    FilePicker? filePicker,
+    this._documentPathPicker,
     Uuid? uuid,
     Future<Directory> Function()? baseDirectoryProvider,
   })  : _imagePicker = imagePicker ?? ImagePicker(),
-        _filePicker = filePicker ?? FilePicker.platform,
         _uuid = uuid ?? const Uuid(),
         _baseDirectoryProvider =
             baseDirectoryProvider ?? getApplicationDocumentsDirectory;
 
   final ImagePicker _imagePicker;
-  final FilePicker _filePicker;
+  final Future<String?> Function()? _documentPathPicker;
   final Uuid _uuid;
   final Future<Directory> Function() _baseDirectoryProvider;
 
@@ -95,19 +94,24 @@ class LocalMediaService implements MediaService {
 
   @override
   Future<MediaModel?> pickMediaDocument() async {
-    final result = await _filePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: const [
-        'png',
-        'jpg',
-        'jpeg',
-        'webp',
-        'mp4',
-        'mov',
-        'm4v',
-      ],
-    );
-    final path = result?.files.single.path;
+    final String? path;
+    if (_documentPathPicker != null) {
+      path = await _documentPathPicker();
+    } else {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const [
+          'png',
+          'jpg',
+          'jpeg',
+          'webp',
+          'mp4',
+          'mov',
+          'm4v',
+        ],
+      );
+      path = files.isEmpty ? null : files.first.path;
+    }
     if (path == null) return null;
 
     final ext = p.extension(path).toLowerCase();

@@ -30,8 +30,8 @@ abstract class CsvExportService {
 
 class LocalCsvExportService implements CsvExportService {
   LocalCsvExportService({
-    Future<Directory> Function()? customExportDirectoryProvider,
-  }) : _customExportDirectoryProvider = customExportDirectoryProvider;
+    this._customExportDirectoryProvider,
+  });
 
   final Future<Directory> Function()? _customExportDirectoryProvider;
 

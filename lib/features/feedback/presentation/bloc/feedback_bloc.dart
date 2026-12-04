@@ -13,12 +13,10 @@ import 'feedback_state.dart';
 /// Manages bug description draft preservation, validation, and submission.
 class FeedbackBloc extends Bloc<FeedbackEvent, FeedbackState> {
   FeedbackBloc({
-    required FeedbackRepository feedbackRepository,
-    required DeviceInfoService deviceInfoService,
+    required this._feedbackRepository,
+    required this._deviceInfoService,
     Uuid? uuid,
-  })  : _feedbackRepository = feedbackRepository,
-        _deviceInfoService = deviceInfoService,
-        _uuid = uuid ?? const Uuid(),
+  })  : _uuid = uuid ?? const Uuid(),
         super(const FeedbackState()) {
     on<FeedbackInitialized>(_onInitialized);
     on<FeedbackDraftUpdated>(_onDraftUpdated);

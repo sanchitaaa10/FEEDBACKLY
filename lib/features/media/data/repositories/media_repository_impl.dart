@@ -5,8 +5,7 @@ import '../../../../models/media_model.dart';
 import '../../domain/repositories/media_repository.dart';
 
 class MediaRepositoryImpl implements MediaRepository {
-  MediaRepositoryImpl({required MediaService mediaService})
-      : _mediaService = mediaService;
+  MediaRepositoryImpl({required this._mediaService});
 
   final MediaService _mediaService;
 

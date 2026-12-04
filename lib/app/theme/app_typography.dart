@@ -6,8 +6,7 @@ import 'app_colors.dart';
 /// Typography scale built on Plus Jakarta Sans with Inter fallback.
 abstract final class AppTypography {
   static TextTheme get textTheme {
-    final base = GoogleFonts.plusJakartaSansTextTheme();
-    return base.copyWith(
+    return TextTheme(
       displaySmall: GoogleFonts.plusJakartaSans(
         fontSize: 30,
         fontWeight: FontWeight.w700,

@@ -6,10 +6,9 @@ import '../../domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
-    required AuthService authService,
-    required OwnerBindingService ownerBindingService,
-  })  : _authService = authService,
-        _ownerBindingService = ownerBindingService;
+    required this._authService,
+    required this._ownerBindingService,
+  });
 
   final AuthService _authService;
   final OwnerBindingService _ownerBindingService;

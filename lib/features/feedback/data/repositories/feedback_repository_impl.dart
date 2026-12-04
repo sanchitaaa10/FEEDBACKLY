@@ -12,9 +12,8 @@ import '../../domain/repositories/feedback_repository.dart';
 class FeedbackRepositoryImpl implements FeedbackRepository {
   FeedbackRepositoryImpl({
     required AppDatabase database,
-    required MediaService mediaService,
-  })  : _db = database,
-        _mediaService = mediaService;
+    required this._mediaService,
+  })  : _db = database;
 
   final AppDatabase _db;
   final MediaService _mediaService;
@@ -173,7 +172,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
         limit: limit,
         offset: offset,
       );
-      return _hydrateBundles(rows);
+      return await _hydrateBundles(rows);
     } catch (e) {
       throw DatabaseFailure('Failed loading feedback list: $e');
     }
@@ -183,7 +182,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
   Future<List<FeedbackBundle>> getAllFeedbackForExport() async {
     try {
       final rows = await _db.feedbackDao.fetchAllOrdered();
-      return _hydrateBundles(rows);
+      return await _hydrateBundles(rows);
     } catch (e) {
       throw DatabaseFailure('Failed retrieving records for export: $e');
     }

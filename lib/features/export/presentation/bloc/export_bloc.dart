@@ -11,15 +11,11 @@ import 'export_state.dart';
 /// Orchestrates biometric verification, SQLite aggregation, CSV export, and sharing.
 class ExportBloc extends Bloc<ExportEvent, ExportState> {
   ExportBloc({
-    required FeedbackRepository feedbackRepository,
-    required BiometricService biometricService,
-    required CsvExportService csvExportService,
-    required OwnerBindingService ownerBindingService,
-  })  : _feedbackRepository = feedbackRepository,
-        _biometricService = biometricService,
-        _csvExportService = csvExportService,
-        _ownerBindingService = ownerBindingService,
-        super(const ExportState()) {
+    required this._feedbackRepository,
+    required this._biometricService,
+    required this._csvExportService,
+    required this._ownerBindingService,
+  })  : super(const ExportState()) {
     on<ExportScreenLoaded>(_onLoaded);
     on<ExportCsvRequested>(_onCsvRequested);
     on<ExportShareRequested>(_onShareRequested);
