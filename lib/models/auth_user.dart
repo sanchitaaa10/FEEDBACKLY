@@ -1,0 +1,19 @@
+import 'package:equatable/equatable.dart';
+
+/// Authenticated owner identity returned by Firebase + Google Sign-In.
+class AuthUser extends Equatable {
+  const AuthUser({
+    required this.uid,
+    required this.email,
+    this.displayName,
+    this.photoUrl,
+  });
+
+  final String uid;
+  final String email;
+  final String? displayName;
+  final String? photoUrl;
+
+  @override
+  List<Object?> get props => [uid, email, displayName, photoUrl];
+}
