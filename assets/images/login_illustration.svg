@@ -1,0 +1,41 @@
+<svg width="320" height="220" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="card_grad" x1="40" y1="30" x2="280" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E9EAFE"/>
+      <stop offset="100%" stop-color="#F7F8FC"/>
+    </linearGradient>
+    <linearGradient id="pill_grad" x1="88" y1="54" x2="184" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#635BFF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <!-- Ambient soft circles -->
+  <circle cx="64" cy="56" r="36" fill="#E9EAFE" opacity="0.7"/>
+  <circle cx="258" cy="158" r="42" fill="#E9EAFE" opacity="0.6"/>
+  <circle cx="238" cy="48" r="14" fill="#A78BFA" opacity="0.22"/>
+  <circle cx="52" cy="166" r="10" fill="#635BFF" opacity="0.18"/>
+
+  <!-- Main feedback card -->
+  <rect x="48" y="34" width="224" height="148" rx="22" fill="#FFFFFF" stroke="#EAECF2" stroke-width="2"/>
+  <rect x="68" y="54" width="84" height="22" rx="11" fill="url(#pill_grad)"/>
+  <circle cx="80" cy="65" r="4" fill="#FFFFFF"/>
+  <rect x="90" y="62" width="48" height="6" rx="3" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Bug severity indicator pill -->
+  <rect x="196" y="54" width="56" height="22" rx="11" fill="#16A37A" opacity="0.14"/>
+  <circle cx="208" cy="65" r="4" fill="#16A37A"/>
+  <rect x="217" y="62" width="24" height="6" rx="3" fill="#16A37A"/>
+
+  <!-- Skeleton lines representing structured bug report -->
+  <rect x="68" y="94" width="144" height="10" rx="5" fill="#171923" opacity="0.82"/>
+  <rect x="68" y="114" width="184" height="7" rx="3.5" fill="#777C8A" opacity="0.32"/>
+  <rect x="68" y="128" width="152" height="7" rx="3.5" fill="#777C8A" opacity="0.24"/>
+
+  <!-- Attachment chips -->
+  <rect x="68" y="148" width="54" height="18" rx="9" fill="#F7F8FC" stroke="#EAECF2" stroke-width="1.5"/>
+  <rect x="130" y="148" width="54" height="18" rx="9" fill="#F7F8FC" stroke="#EAECF2" stroke-width="1.5"/>
+
+  <!-- Floating verified badge -->
+  <rect x="220" y="132" width="64" height="64" rx="20" fill="#635BFF"/>
+  <path d="M239 164L248 173L266 155" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

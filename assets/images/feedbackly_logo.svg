@@ -1,0 +1,15 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fb_grad" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#635BFF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="fb_inner" x1="32" y1="32" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E9EAFE"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="104" height="104" rx="28" fill="url(#fb_grad)"/>
+  <path d="M36 42C36 36.4772 40.4772 32 46 32H74C79.5228 32 84 36.4772 84 42V66C84 71.5228 79.5228 76 74 76H54L40 88V76C37.7909 76 36 74.2091 36 72V42Z" fill="url(#fb_inner)"/>
+  <path d="M51 54L57 60L70 47" stroke="#4941D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
