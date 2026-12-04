@@ -278,9 +278,12 @@ class MediaCollectionPage extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Attached Media (${attachments.length}/${AppConstants.maxMediaAttachments})',
-                                    style: theme.textTheme.titleSmall,
+                                  Expanded(
+                                    child: Text(
+                                      'Attached Media (${attachments.length}/${AppConstants.maxMediaAttachments})',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.titleSmall,
+                                    ),
                                   ),
                                   if (attachments.isNotEmpty)
                                     TextButton(

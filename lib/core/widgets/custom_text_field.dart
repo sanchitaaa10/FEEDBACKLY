@@ -83,17 +83,21 @@ class _CustomTextFieldState extends State<CustomTextField> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                widget.label,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: hasError
-                      ? AppColors.error
-                      : _hasFocus
-                          ? AppColors.primary
-                          : AppColors.primaryText,
+              Expanded(
+                child: Text(
+                  widget.label,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: hasError
+                        ? AppColors.error
+                        : _hasFocus
+                            ? AppColors.primary
+                            : AppColors.primaryText,
+                  ),
                 ),
               ),
-              if (widget.maxLength != null)
+              if (widget.maxLength != null) ...[
+                const SizedBox(width: 8),
                 ValueListenableBuilder<TextEditingValue>(
                   valueListenable: widget.controller,
                   builder: (context, value, _) {
@@ -107,6 +111,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     );
                   },
                 ),
+              ],
             ],
           ),
         ),

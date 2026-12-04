@@ -76,12 +76,17 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Text(
-                        'Continue with Google',
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: Colors.white,
-                              fontSize: 15.5,
-                            ),
+                      Flexible(
+                        child: Text(
+                          'Continue with Google',
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style:
+                              Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    color: Colors.white,
+                                    fontSize: 15.5,
+                                  ),
+                        ),
                       ),
                     ],
                   ),

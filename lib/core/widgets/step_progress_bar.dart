@@ -24,12 +24,16 @@ class StepProgressBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Step $currentStep of $totalSteps · $stepLabel',
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: AppColors.primary,
-                  ),
+            Expanded(
+              child: Text(
+                'Step $currentStep of $totalSteps · $stepLabel',
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: AppColors.primary,
+                    ),
+              ),
             ),
+            const SizedBox(width: 8),
             Text(
               '${(progress * 100).round()}%',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(

@@ -64,11 +64,15 @@ class _SecondaryButtonState extends State<SecondaryButton> {
                   Icon(widget.icon, size: 19, color: fg),
                   const SizedBox(width: 10),
                 ],
-                Text(
-                  widget.label,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: fg,
-                      ),
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: fg,
+                        ),
+                  ),
                 ),
               ],
             ),

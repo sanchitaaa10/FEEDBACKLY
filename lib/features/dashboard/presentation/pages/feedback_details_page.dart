@@ -186,9 +186,12 @@ class _FeedbackDetailsPageState extends State<FeedbackDetailsPage> {
                         color: AppColors.secondaryText,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        'Submitted ${Formatters.formatDateTime(fb.createdAt)}',
-                        style: theme.textTheme.bodySmall,
+                      Expanded(
+                        child: Text(
+                          'Submitted ${Formatters.formatDateTime(fb.createdAt)}',
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
                       ),
                     ],
                   ),
@@ -374,7 +377,13 @@ class _SectionCard extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: AppColors.primary),
               const SizedBox(width: 8),
-              Text(title, style: theme.textTheme.titleMedium),
+              Expanded(
+                child: Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),

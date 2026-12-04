@@ -76,9 +76,13 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                           Icon(widget.icon, size: 19, color: Colors.white),
                           const SizedBox(width: 10),
                         ],
-                        Text(
-                          widget.label,
-                          style: Theme.of(context).textTheme.labelLarge,
+                        Flexible(
+                          child: Text(
+                            widget.label,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
                         ),
                       ],
                     ),
