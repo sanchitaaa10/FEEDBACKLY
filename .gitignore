@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase private config files (keep out of source control)
+ios/Runner/GoogleService-Info.plist
+android/app/google-services.json
